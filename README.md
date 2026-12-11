@@ -593,3 +593,18 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Continuous Integration
+
+This project uses GitHub Actions to automate code quality checks and releases.
+
+- **Lint:** Ruff checks code quality and formatting.
+- **Tests:** Pytest runs the automated unit tests.
+- **Release:** After a successful merge into main, the workflow calculates the next version and creates a Git tag.
+
+Versioning follows Conventional Commits:
+- `feat:` increases the minor version.
+- `fix:` increases the patch version.
+- `docs:` does not create a new tag.
+
+Pull requests must pass the CI checks before merging.
