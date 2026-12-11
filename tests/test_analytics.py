@@ -1,6 +1,10 @@
 import pytest
 
-from analytics import calculate_period_return, calculate_relative_performance
+from analytics import (
+    calculate_average_close,
+    calculate_period_return,
+    calculate_relative_performance,
+)
 
 
 def test_period_return():
@@ -30,3 +34,9 @@ def test_period_return_unchanged_price():
 def test_period_return_empty_prices():
     with pytest.raises(ValueError, match="empty series"):
         calculate_period_return([])
+
+
+def test_average_close():
+    prices = [{"close": 100}, {"close": 110}, {"close": 120}]
+
+    assert calculate_average_close(prices) == pytest.approx(110)

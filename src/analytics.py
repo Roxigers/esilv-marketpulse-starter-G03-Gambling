@@ -51,3 +51,10 @@ def calculate_relative_performance(
     benchmark_return,
 ):
     return instrument_return - benchmark_return
+
+
+def calculate_average_close(prices):
+    if not prices:
+        raise ValueError("Cannot calculate an average from an empty series")
+
+    return sum(float(row["close"]) for row in prices) / len(prices)
