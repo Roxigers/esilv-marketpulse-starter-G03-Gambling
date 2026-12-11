@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 # Access mode of this session (see docs/BLOOMBERG_FIELD_MAPPING.md).
 ACCESS_MODE = "APPROVED_SAMPLE"
 
@@ -27,22 +26,22 @@ def fetch_raw_bloomberg_history(identifier):
 
 def normalize_bloomberg_history(raw_data, canonical_ticker):
     if raw_data["canonical_ticker"] != canonical_ticker:
-        raise ValueError(
-            f"Expected {canonical_ticker}, got {raw_data['canonical_ticker']}"
-        )
+        raise ValueError(f"Expected {canonical_ticker}, got {raw_data['canonical_ticker']}")
 
     rows = []
 
     for observation in raw_data["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 

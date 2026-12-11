@@ -5,3 +5,7 @@ yfinance
 # Dash dashboard and Plotly charts
 dash
 plotly
+
+# Qualité du code (TD13)
+pytest
+ruff
