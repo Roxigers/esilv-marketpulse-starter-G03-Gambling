@@ -1,16 +1,14 @@
-
-from pathlib import Path
 import csv
 import json
+from pathlib import Path
 
-from providers.bloomberg_provider import ACCESS_MODE, fetch_bloomberg_prices
 from analytics import (
     align_series,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-
+from providers.bloomberg_provider import ACCESS_MODE, fetch_bloomberg_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -85,9 +83,7 @@ def display_market_summary(asset, prices, show_currency=True):
         + (f" {asset['currency']}" if show_currency else "")
     )
     print(
-        "Last close   : "
-        + f"{last_close:.2f}"
-        + (f" {asset['currency']}" if show_currency else "")
+        "Last close   : " + f"{last_close:.2f}" + (f" {asset['currency']}" if show_currency else "")
     )
 
 
@@ -99,9 +95,7 @@ def build_market_snapshot():
     instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
     benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
 
-    aligned_instrument, aligned_benchmark = align_series(
-        instrument_prices, benchmark_prices
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
@@ -117,9 +111,7 @@ def build_market_snapshot():
         "benchmark_prices": aligned_benchmark,
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
-        "relative_performance": calculate_relative_performance(
-            instrument_return, benchmark_return
-        ),
+        "relative_performance": calculate_relative_performance(instrument_return, benchmark_return),
         "instrument_base_100": calculate_base_100(aligned_instrument),
         "benchmark_base_100": calculate_base_100(aligned_benchmark),
     }
@@ -149,9 +141,7 @@ def main():
     display_market_summary(instrument, snapshot["instrument_prices"])
     print()
     print("Benchmark")
-    display_market_summary(
-        benchmark, snapshot["benchmark_prices"], show_currency=False
-    )
+    display_market_summary(benchmark, snapshot["benchmark_prices"], show_currency=False)
     print()
     print("Period return")
     print(f"{instrument['ticker']}: {snapshot['instrument_return']:.2f}%")
