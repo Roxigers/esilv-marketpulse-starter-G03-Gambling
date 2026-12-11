@@ -58,3 +58,9 @@ def test_calculate_period_return_empty_series_raises():
 def test_calculate_period_return_parametrized(first_close, last_close, expected):
     prices = [{"close": first_close}, {"close": last_close}]
     assert calculate_period_return(prices) == pytest.approx(expected)
+
+
+def test_double_returns_twice_the_value():
+    from analytics import double
+
+    assert double(4) == 8
