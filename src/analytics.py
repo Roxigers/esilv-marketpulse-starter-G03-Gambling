@@ -58,3 +58,9 @@ def calculate_average_close(prices):
         raise ValueError("Cannot calculate an average from an empty series")
 
     return sum(float(row["close"]) for row in prices) / len(prices)
+
+
+def safe_double(value):
+    if value is None:
+        return 0
+    return value * 2
