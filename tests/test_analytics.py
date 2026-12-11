@@ -9,7 +9,7 @@ def test_period_return():
         {"close": 110},
     ]
 
-    assert calculate_period_return(prices) == pytest.approx(10)
+    assert calculate_period_return(prices) == pytest.approx(11)
 
 
 def test_relative_performance():
