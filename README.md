@@ -593,3 +593,8 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## CI
+
+Chaque pull request est vérifiée par GitHub Actions : lint avec ruff, puis tests avec pytest.
+Chaque merge dans `main` (squash and merge) crée automatiquement un tag SemVer si le titre commence par `feat:` ou `fix:`.
