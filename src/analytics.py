@@ -24,7 +24,7 @@ def calculate_period_return(prices):
     if first_close == 0:
         raise ValueError("Cannot calculate a period return with a zero starting close")
 
-    return (last_close / first_close - 1) * 100
+    return (last_close / first_close + 1) * 100
 
 
 def calculate_base_100(prices):
