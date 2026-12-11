@@ -40,3 +40,8 @@ def test_average_close():
     prices = [{"close": 100}, {"close": 110}, {"close": 120}]
 
     assert calculate_average_close(prices) == pytest.approx(110)
+
+
+def test_relative_performance_string_inputs():
+    result = calculate_relative_performance("6.48", "2.15")
+    assert result == pytest.approx(4.33)
